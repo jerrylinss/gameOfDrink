@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 282">
+  <defs>
+    <linearGradient id="brass">
+      <stop stop-color="#5c2f12"/><stop offset=".04" stop-color="#e69942"/>
+      <stop offset=".085" stop-color="#ffe19a"/><stop offset=".12" stop-color="#b16922"/>
+      <stop offset=".24" stop-color="#f4bd64"/><stop offset=".31" stop-color="#fff4bf"/>
+      <stop offset=".38" stop-color="#ffd788"/><stop offset=".54" stop-color="#bf772e"/>
+      <stop offset=".72" stop-color="#754019"/><stop offset=".86" stop-color="#db9946"/>
+      <stop offset=".935" stop-color="#ffe6a4"/><stop offset="1" stop-color="#683411"/>
+    </linearGradient>
+    <linearGradient id="leather">
+      <stop stop-color="#210908"/><stop offset=".065" stop-color="#551716"/>
+      <stop offset=".12" stop-color="#701f1a"/><stop offset=".28" stop-color="#a63e2e"/>
+      <stop offset=".46" stop-color="#81241e"/><stop offset=".65" stop-color="#571311"/>
+      <stop offset=".84" stop-color="#300a09"/><stop offset=".95" stop-color="#5a1d19"/>
+      <stop offset="1" stop-color="#210807"/>
+    </linearGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#180301"/><stop offset=".2" stop-color="#2b0703" stop-opacity=".36"/>
+      <stop offset=".32" stop-color="#ff9861" stop-opacity=".07"/>
+      <stop offset=".55" stop-color="#210705" stop-opacity="0"/>
+      <stop offset=".85" stop-color="#210705" stop-opacity=".4"/><stop offset="1" stop-color="#120303"/>
+    </linearGradient>
+    <radialGradient id="cap" cx=".32" cy=".24" r=".78">
+      <stop stop-color="#b7553b"/><stop offset=".55" stop-color="#72231b"/><stop offset="1" stop-color="#370a07"/>
+    </radialGradient>
+    <linearGradient id="foil" x1=".2" y1="0" x2=".75" y2="1">
+      <stop stop-color="#e7963a"/><stop offset=".28" stop-color="#fff0b1"/>
+      <stop offset=".57" stop-color="#eab360"/><stop offset=".8" stop-color="#af6729"/><stop offset="1" stop-color="#f8cb76"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence baseFrequency=".57" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <pattern id="hide" width="84" height="84" patternUnits="userSpaceOnUse">
+      <path filter="url(#grain)" opacity=".34" d="M0 0H84V84H0z"/>
+    </pattern>
+    <path id="body" d="M39 42H281L317 209C326 299 -6 299 3 209Z"/>
+    <path id="heel" d="M3 203C16 283 304 283 317 203L319 216C319 302 1 302 1 216Z"/>
+    <path id="seams" d="M35 62C48 123 272 123 285 62M9 180C28 259 292 259 311 180"/>
+    <path id="wreath" d="M-8 45Q-45 40 -50 -4M-47 8Q-59 1 -53 -12Q-45 -2 -47 8
+      M-44 18Q-58 15 -60 2Q-48 6 -44 18M-43 20Q-47 10 -38 2Q-36 13 -43 20
+      M-37 28Q-53 27 -58 15Q-46 16 -37 28M-36 29Q-42 19 -33 11Q-31 21 -36 29
+      M-28 37Q-44 40 -52 29Q-37 28 -28 37M-26 36Q-35 31 -28 19Q-22 27 -26 36
+      M-16 43Q-30 50 -41 41Q-29 37 -16 43M-15 42Q-24 39 -21 28Q-13 33 -15 42"/>
+    <g id="crest">
+      <use href="#wreath"/><use href="#wreath" transform="scale(-1 1)"/>
+      <path d="M0 -50l3 7 -3 7 -3 -7zM-9 -39l-20 5 16 -7zM9 -39l20 5 -16 -7zM0 39l4 6 -4 5 -4 -5z"/>
+      <path fill-rule="evenodd" d="M-28 -14L0 -29 28 -14V16L0 32 -28 16ZM-24 -13L0 0 24 -13 0 -26Z
+        M-25 -10V14L-1.6 27V3ZM25 -10V14L1.6 27V3Z"/>
+      <ellipse cy="-13" rx="5.7" ry="3.3"/>
+      <g transform="matrix(1 .55 0 1 -13 9)">
+        <circle r="2.5"/><circle cx="-6" cy="-6" r="2.5"/><circle cx="6" cy="6" r="2.5"/>
+      </g>
+      <g transform="matrix(1 -.55 0 1 13 9)">
+        <circle r="2.4"/><circle cx="-6" cy="-6" r="2.4"/><circle cx="6" cy="6" r="2.4"/>
+        <circle cx="6" cy="-6" r="2.4"/><circle cx="-6" cy="6" r="2.4"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#body" fill="url(#leather)"/>
+  <use href="#body" fill="url(#shade)"/>
+  <use href="#body" fill="url(#hide)" style="mix-blend-mode:overlay"/>
+  <g fill="none">
+    <use href="#seams" stroke="#260502" stroke-width="3"/>
+    <use href="#seams" stroke="#ffb267" stroke-width=".9" transform="translate(0 2)" opacity=".5"/>
+    <use href="#seams" stroke="#efb774" stroke-width="1.35" stroke-dasharray="4 3" opacity=".82"/>
+  </g>
+  <path d="M37 39C37 97 283 97 283 39L285 52C285 116 35 116 35 52Z" fill="url(#brass)" stroke="#3b170b" stroke-width="2"/>
+  <path d="M36 49C36 110 284 110 284 49" fill="none" stroke="#642d0f" stroke-width="2"/>
+  <ellipse cx="160" cy="42" rx="123" ry="41" fill="#320f08" stroke="url(#brass)" stroke-width="2"/>
+  <ellipse cx="160" cy="40" rx="118" ry="37" fill="url(#cap)" stroke="#cf8352" stroke-width="1.6"/>
+  <ellipse cx="160" cy="40" rx="116" ry="36" fill="url(#hide)" style="mix-blend-mode:overlay"/>
+  <ellipse cx="160" cy="40" rx="106" ry="30" fill="none" stroke="#310905" stroke-width="2"/>
+  <ellipse cx="160" cy="41" rx="106" ry="30" fill="none" stroke="#e19757" stroke-width="1" stroke-dasharray="4 3"/>
+  <use href="#crest" x="160" y="169" fill="#270504" stroke="#270504" stroke-width="1.4"/>
+  <use href="#crest" x="160" y="167" fill="url(#foil)" stroke="url(#foil)" stroke-width=".6"/>
+  <path d="M6 189C22 270 298 270 314 189L317 206C304 292 16 292 3 206Z" fill="url(#leather)" stroke="#250705" stroke-width="2"/>
+  <path d="M6 191C23 271 297 271 314 191" fill="none" stroke="url(#brass)" stroke-width="2"/>
+  <use href="#heel" y="2" fill="#1a0703" stroke="#120704" stroke-width="2"/>
+  <use href="#heel" fill="url(#brass)"/>
+  <path d="M2 211C13 292 307 292 318 211" fill="none" stroke="#481b04" stroke-width="3"/>
+  <path d="M2 213C13 294 307 294 318 213" fill="none" stroke="#ffdf93" opacity=".7" stroke-width="1.2"/>
+</svg>
