@@ -13,7 +13,7 @@
       (function () {
         try {
           var theme = localStorage.getItem("jiuzhuo-theme");
-          if (theme === "amber" || theme === "night") {
+          if (["jade", "amber", "night", "iris"].includes(theme)) {
             document.documentElement.setAttribute("data-theme", theme);
           }
         } catch (e) {}

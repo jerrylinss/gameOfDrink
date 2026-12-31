@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { ConfigProvider } from "antd";
 import zhCN from "antd/locale/zh_CN";
 import Home from "./home";
@@ -14,7 +14,7 @@ export default function App() {
   const [page, setPage] = useState<PageId>("home");
   const [theme, setTheme] = useState<ThemeId>(readStoredTheme);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     applyThemeAttr(theme);
     persistTheme(theme);
   }, [theme]);

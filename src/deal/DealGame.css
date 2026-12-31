@@ -198,13 +198,13 @@
 }
 
 .deal-form .mode-tabs .ant-segmented-item-selected {
-  background: linear-gradient(135deg, var(--accent-hot), var(--accent)) !important;
+  background: var(--accent) !important;
   color: var(--on-accent) !important;
   font-weight: 700;
 }
 
 .deal-form .mode-tabs .ant-segmented-thumb {
-  background: linear-gradient(135deg, var(--accent-hot), var(--accent)) !important;
+  background: var(--accent) !important;
   border-radius: 999px;
 }
 
@@ -286,7 +286,7 @@
   font: inherit;
   cursor: pointer;
   appearance: none;
-  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.22);
+  box-shadow: 0 6px 12px var(--shadow);
 }
 
 .case:hover:not(:disabled),
@@ -296,7 +296,7 @@
 
 .case:active:not(:disabled) {
   transform: translateY(3px);
-  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+  box-shadow: 0 3px 12px var(--shadow);
 }
 
 .case:disabled {
@@ -307,25 +307,23 @@
 .case.picked,
 .case.mine {
   border-color: var(--accent);
-  box-shadow:
-    0 6px 0 var(--accent-hot),
-    0 0 18px var(--brand-glow);
+  box-shadow: 0 0 0 2px var(--accent);
 }
 
 .case.opened {
   cursor: default;
   box-shadow: none;
-  background: rgba(0, 0, 0, 0.28);
+  background: var(--accent-soft);
 }
 
 .case.opened.high {
   color: var(--ok);
-  border-color: rgba(125, 255, 179, 0.35);
+  border-color: color-mix(in srgb, var(--ok) 35%, transparent);
 }
 
 .case.opened.low {
   color: var(--danger);
-  border-color: rgba(255, 92, 92, 0.35);
+  border-color: color-mix(in srgb, var(--danger) 35%, transparent);
 }
 
 .case.flash {
@@ -391,7 +389,7 @@
 
 .deal-history li.took {
   color: var(--ok);
-  border-color: rgba(125, 255, 179, 0.4);
+  border-color: color-mix(in srgb, var(--ok) 35%, transparent);
 }
 
 .deal-dock {
@@ -433,7 +431,6 @@
   line-height: 1;
   color: var(--ok);
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 28px var(--timer-glow);
 }
 
 .deal-gain.miss {
@@ -488,7 +485,6 @@
   line-height: 1;
   color: var(--cream);
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 28px var(--timer-glow);
 }
 
 .deal-choice {
@@ -508,14 +504,14 @@
 
 .deal-accept.ant-btn {
   border: 0;
-  background: linear-gradient(135deg, var(--accent-hot), var(--accent));
+  background: var(--accent);
   color: var(--on-accent);
 }
 
 .deal-accept.ant-btn:hover,
 .deal-accept.ant-btn:focus {
   color: var(--on-accent) !important;
-  background: linear-gradient(135deg, var(--accent-hot-hover), var(--accent-hover)) !important;
+  background: var(--accent-hover) !important;
 }
 
 .deal-reject.ant-btn {

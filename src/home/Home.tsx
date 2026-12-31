@@ -18,7 +18,7 @@ const GAMES: { id: GameId; title: string; desc: string; icon: ReactNode }[] = [
   {
     id: "dice",
     title: "摇色子",
-    desc: "摇一摇，拖动骰盅看点数",
+    desc: "拖动揭盅，整组锁定",
     icon: <DiceIcon size={30} />,
   },
   {

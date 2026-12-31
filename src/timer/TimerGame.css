@@ -19,13 +19,13 @@
 }
 
 .mode-tabs .ant-segmented-item-selected {
-  background: linear-gradient(135deg, var(--accent-hot), var(--accent)) !important;
+  background: var(--accent) !important;
   color: var(--on-accent) !important;
   font-weight: 700;
 }
 
 .mode-tabs .ant-segmented-thumb {
-  background: linear-gradient(135deg, var(--accent-hot), var(--accent)) !important;
+  background: var(--accent) !important;
   border-radius: 999px;
 }
 
@@ -36,9 +36,6 @@
   letter-spacing: 0.04em;
   line-height: 1;
   color: var(--cream);
-  text-shadow:
-    0 0 40px var(--timer-glow),
-    0 8px 24px rgba(0, 0, 0, 0.45);
   font-variant-numeric: tabular-nums;
   transition: opacity 0.25s, filter 0.25s, color 0.25s, transform 0.2s;
 }

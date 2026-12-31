@@ -55,7 +55,7 @@ export default function AppHeader({
               setTheme(item.id);
             }}
           >
-            <span className={`theme-dot theme-dot-${item.id}`} />
+            <span className="theme-dot" style={{ background: item.accent }} />
             {item.label}
           </button>
         ))}

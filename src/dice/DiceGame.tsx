@@ -1,57 +1,25 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { Button } from "antd";
-import { LockFilled, ReloadOutlined, UnlockOutlined, UpOutlined } from "@ant-design/icons";
+import { Button, Switch } from "antd";
+import { LockOutlined, UnlockOutlined, UpOutlined } from "@ant-design/icons";
 import AppHeader from "../shared/AppHeader";
 import { playClick, playDice, playLock, preloadDiceAudio } from "../shared/audio";
 import type { GameScreenProps } from "../shared/types";
+import { Cup, Dice, Tray, rollDie } from "./DiceScene";
 import DiceIcon from "./DiceIcon";
+import { usePhoneShake } from "./usePhoneShake";
 import "./DiceGame.css";
 
-const PIPS = [
-  [4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8],
-];
-// A front face cannot be the top face or its opposite.
-const FRONT = [3, 1, 5, 2, 4, 2];
-// The tray is 440 × 518, the cup 320 × 282. Keep travel in the same units.
-const LIFT = 168;
+const LIFT = 181;
 const CLOSE_MS = 230;
 const SHAKE_MS = 740;
 
 type Phase = "idle" | "closing" | "shaking" | "ready";
-type DieState = { value: number; locked: boolean; angle: number; dx: number; dy: number };
-
-function makeDice(count: number): DieState[] {
-  return Array.from({ length: count }, () => ({ value: 1, locked: false, angle: 0, dx: 0, dy: 0 }));
-}
-
-function Face({ value }: { value: number }) {
-  return (
-    <span className={`die-face pips-${value}`}>
-      {PIPS[value - 1].map((i) => (
-        <span key={i} style={{ gridArea: `${1 + Math.floor(i / 3)} / ${1 + i % 3}` }} />
-      ))}
-    </span>
-  );
-}
-
-// Keep both rows inside the curved lip of the closed cup.
-function position(index: number, count: number, die: DieState) {
-  const back = count <= 2 ? 0 : Math.ceil(count / 2);
-  const columns = index < back ? back : count - back;
-  const column = index < back ? index : index - back;
-  const size = count <= 2 ? 88 : count <= 6 ? 59 : 54;
-  const x = 220 + (column - (columns - 1) / 2) * (size + 10);
-  const y = !back ? 376 : index < back ? 346 : 411 - Math.abs(x - 220) * 0.06;
-  return {
-    left: `${(x + die.dx) / 4.4}%`,
-    top: `${(y + die.dy) / 5.18}%`,
-    width: `${size / 4.4}%`,
-    transform: `translate(-50%, -50%) rotate(${die.angle}deg)`,
-  };
-}
 
 export default function DiceGame({ theme, setTheme, onBack }: GameScreenProps) {
-  const [dice, setDice] = useState(() => makeDice(5));
+  const [count, setCount] = useState(5);
+  const [dice, setDice] = useState<ReturnType<typeof rollDie>[]>([]);
+  const [locked, setLocked] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [phase, setPhase] = useState<Phase>("idle");
   const [lift, setLift] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -60,38 +28,32 @@ export default function DiceGame({ theme, setTheme, onBack }: GameScreenProps) {
   const timer = useRef(0);
   const rolling = phase === "closing" || phase === "shaking";
   const open = phase === "ready" && lift === LIFT;
-  const locked = dice.filter((d) => d.locked).length;
-  const allLocked = locked === dice.length;
   const busy = rolling || dragging;
+  const motion = usePhoneShake(roll, busy || locked || settingsOpen);
 
   useEffect(() => {
     void preloadDiceAudio();
     return () => window.clearTimeout(timer.current);
   }, []);
 
-  function reset(count: number) {
-    if (busy) return;
+  function changeCount(next: number) {
+    if (busy || locked || count === next) return;
     playClick();
     setLift(0);
-    setDice(makeDice(count));
+    setCount(next);
+    setDice([]);
     setPhase("idle");
   }
 
   function roll() {
-    if (busy || allLocked) return;
+    if (busy || locked) return;
 
     function shake() {
       setPhase("shaking");
       playDice();
       navigator.vibrate?.([18, 75, 18, 85, 20, 108, 18, 170, 35]);
       timer.current = window.setTimeout(() => {
-        setDice(dice.map((die) => die.locked ? die : {
-          ...die,
-          value: 1 + Math.floor(Math.random() * 6),
-          angle: Math.random() * 18 - 9,
-          dx: (Math.random() - 0.5) * (dice.length <= 2 ? 12 : 6),
-          dy: (Math.random() - 0.5) * (dice.length <= 2 ? 18 : 5),
-        }));
+        setDice(Array.from({ length: count }, rollDie));
         setPhase("ready");
       }, SHAKE_MS);
     }
@@ -136,47 +98,55 @@ export default function DiceGame({ theme, setTheme, onBack }: GameScreenProps) {
     }
   }
 
-  const hint = phase === "idle" ? "轻点骰盅，开始摇色子"
-    : rolling ? "摇晃中…"
-    : open ? (allLocked ? "全部已锁定，点色子解锁" : "点色子锁定，下拖盖回")
-    : lift > 0 ? "上拖揭开，下拖盖回" : "向上拖动骰盅，查看点数";
+  const hint = phase === "idle"
+    ? motion.error || (motion.status === "on" ? "摇动手机或轻点骰盅" : "轻点骰盅，或在设置中开启摇手机")
+    : rolling ? "摇动中…"
+    : open ? "向下拖动盖回"
+    : lift > 0 ? "上下拖动骰盅" : "向上拖动揭盅";
 
   return (
     <div className="app dice-game">
-      <AppHeader title="摇色子" icon={<DiceIcon />} onBack={onBack} theme={theme} setTheme={setTheme} />
+      <AppHeader
+        title="摇色子" icon={<DiceIcon />} onBack={onBack} theme={theme} setTheme={setTheme}
+        onOpenChange={setSettingsOpen}
+        extraSettings={
+          <>
+            <div className="row">
+              <span>摇手机掷骰</span>
+              <Switch aria-label="摇手机掷骰" checked={motion.listening}
+                loading={motion.status === "asking"} onChange={motion.toggle} />
+            </div>
+            <p role="status" className="motion-note">
+              {motion.error || (motion.status === "on" ? "关闭设置，来回摇动手机即可掷骰。"
+                : motion.status === "checking" ? "正在检测动作传感器…"
+                : motion.status === "asking" ? "请允许访问手机动作数据。"
+                : "仅本次游戏生效，整组锁定后暂停感应。")}
+            </p>
+          </>
+        }
+      />
       <main className="stage dice-stage">
         <div className="dice-count" role="group" aria-label="色子个数">
           {Array.from({ length: 8 }, (_, i) => i + 1).map((n) => (
-            <button key={n} type="button" disabled={busy} aria-pressed={dice.length === n}
-              onClick={() => n !== dice.length && reset(n)}>{n}</button>
+            <button key={n} type="button" disabled={busy || locked} aria-pressed={count === n}
+              onClick={() => changeCount(n)}>{n}</button>
           ))}
         </div>
 
         <div className="dice-space">
           <div className={`dice-board ${phase}${dragging ? " dragging" : ""}`}>
-            <div className="cup-guide" aria-hidden="true" style={{ opacity: Math.max(0, 1 - lift / 60) }}>
-              {phase === "ready" && <UpOutlined />}
-              {hint}
-            </div>
+            <Tray />
+            {phase === "ready" && lift < 60 && (
+              <div className="cup-guide" aria-hidden="true" style={{ opacity: 1 - lift / 60 }}>
+                <UpOutlined />
+              </div>
+            )}
+            {(phase === "ready" || phase === "closing") && <Dice dice={dice} open={open} />}
             <div className="cup-shadow" style={{ opacity: 1 - lift / LIFT }} />
-            {phase !== "idle" && phase !== "shaking" && dice.map((die, index) => (
-              <button key={index} type="button" className="die" disabled={!open || dragging}
-                aria-hidden={!open} aria-label={open ? `${die.value} 点` : undefined}
-                aria-pressed={die.locked}
-                style={position(index, dice.length, die)}
-                onClick={() => {
-                  playLock();
-                  setDice(dice.map((d) => d === die ? { ...d, locked: !d.locked } : d));
-                }}>
-                <Face value={die.value} />
-                <Face value={FRONT[die.value - 1]} />
-                {die.locked && <span className="die-lock"><LockFilled /></span>}
-              </button>
-            ))}
             <button type="button" className="dice-cup" disabled={rolling}
               aria-label={phase === "idle" ? "摇动骰盅" : open ? "盖上骰盅" : "揭开骰盅"}
               aria-expanded={open}
-              style={{ transform: `translateY(${-100 * lift / 282}%)`, transitionDuration: dragging ? "0ms" : `${CLOSE_MS}ms` }}
+              style={{ transform: `translateY(${-100 * lift / 278}%)`, transitionDuration: dragging ? "0ms" : `${CLOSE_MS}ms` }}
               onPointerDown={startDrag} onPointerMove={moveCup}
               onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}
               onClick={(e) => {
@@ -191,25 +161,27 @@ export default function DiceGame({ theme, setTheme, onBack }: GameScreenProps) {
                   setLift(e.key === "ArrowUp" ? LIFT : 0);
                 }
               }}>
-              <span style={{ animationDuration: `${SHAKE_MS}ms` }} />
+              <span style={{ animationDuration: `${SHAKE_MS}ms` }}><Cup /></span>
             </button>
           </div>
         </div>
 
         <div className="dice-status" role="status">
-          {open && <strong>合计 {dice.reduce((sum, die) => sum + die.value, 0)} 点</strong>}
-          <span className={lift < 60 ? "visually-hidden" : ""}>{hint}</span>
+          {locked && <span><LockOutlined /> 整组已锁定</span>}
+          {hint}
         </div>
         <div className="dice-actions">
-          <Button disabled={busy || !locked} icon={<UnlockOutlined />} onClick={() => {
-            playClick();
-            setDice(dice.map((die) => ({ ...die, locked: false })));
-          }}>解锁</Button>
-          <Button type="primary" disabled={busy || allLocked} onClick={roll}>
-            <DiceIcon size={26} />{rolling ? "摇晃中" : phase === "idle" ? "摇一摇" : "再摇"}
+          <Button type="primary" disabled={busy || locked} onClick={roll}>
+            <DiceIcon size={26} />{rolling ? "摇动中" : phase === "idle" ? "摇一摇" : "再摇一次"}
           </Button>
-          <Button disabled={busy || phase === "idle"} icon={<ReloadOutlined />}
-            onClick={() => reset(dice.length)}>重置</Button>
+          <Button aria-pressed={locked} disabled={busy || phase !== "ready"}
+            icon={locked ? <UnlockOutlined /> : <LockOutlined />}
+            onClick={() => {
+              playLock();
+              setLocked(!locked);
+            }}>
+            {locked ? "解锁整组" : "锁定整组"}
+          </Button>
         </div>
       </main>
     </div>

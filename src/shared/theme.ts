@@ -3,52 +3,20 @@ import type { ThemeConfig } from "antd";
 import type { ThemeId } from "./types";
 
 export const THEME_STORAGE_KEY = "jiuzhuo-theme";
-export const DEFAULT_THEME: ThemeId = "amber";
+export const DEFAULT_THEME: ThemeId = "jade";
 
-export const THEME_OPTIONS: { id: ThemeId; label: string }[] = [
-  { id: "amber", label: "橙色" },
-  { id: "night", label: "黑夜" },
-];
+export const THEME_OPTIONS = [
+  { id: "jade", label: "青瓷", dark: false, accent: "#147466", text: "#193833", panel: "#ffffff" },
+  { id: "amber", label: "杏茶", dark: false, accent: "#af502c", text: "#422f27", panel: "#fffdfa" },
+  { id: "night", label: "夜蓝", dark: true, accent: "#92c7ff", text: "#e8f1ff", panel: "#1b293c" },
+  { id: "iris", label: "暮紫", dark: true, accent: "#c4b1ff", text: "#f4efff", panel: "#2c273e" },
+] as const;
 
 const THEME_IDS = new Set<string>(THEME_OPTIONS.map((item) => item.id));
 
-const FONT_FAMILY =
-  '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif';
-
-const PRESETS: Record<ThemeId, Pick<ThemeConfig, "token" | "components">> = {
-  amber: {
-    token: {
-      colorPrimary: "#ff8a1f",
-      colorSuccess: "#7dffb3",
-      colorError: "#ff5c5c",
-      colorText: "#ffe8c8",
-      colorTextSecondary: "rgba(255, 232, 200, 0.55)",
-      colorBgElevated: "#160c08",
-      colorBorder: "rgba(255, 179, 71, 0.28)",
-    },
-    components: {
-      Switch: { colorPrimary: "#ff8a1f", handleBg: "#ffe8c8" },
-      Message: { contentBg: "rgba(10, 6, 4, 0.92)", colorText: "#ffe8c8" },
-      Popover: { colorBgElevated: "#160c08" },
-    },
-  },
-  night: {
-    token: {
-      colorPrimary: "#8ab4ff",
-      colorSuccess: "#5dffc1",
-      colorError: "#ff6b7a",
-      colorText: "#e8edf5",
-      colorTextSecondary: "rgba(232, 237, 245, 0.55)",
-      colorBgElevated: "#10131a",
-      colorBorder: "rgba(138, 180, 255, 0.28)",
-    },
-    components: {
-      Switch: { colorPrimary: "#8ab4ff", handleBg: "#e8edf5" },
-      Message: { contentBg: "rgba(8, 10, 14, 0.94)", colorText: "#e8edf5" },
-      Popover: { colorBgElevated: "#10131a" },
-    },
-  },
-};
+function getPalette(id: ThemeId) {
+  return THEME_OPTIONS.find((item) => item.id === id) ?? THEME_OPTIONS[0];
+}
 
 export function readStoredTheme(): ThemeId {
   try {
@@ -69,18 +37,31 @@ export function persistTheme(id: ThemeId) {
 }
 
 export function applyThemeAttr(id: ThemeId) {
-  document.documentElement.setAttribute("data-theme", id);
+  const { accent, text, panel } = getPalette(id);
+  const root = document.documentElement;
+  root.dataset.theme = id;
+  root.style.setProperty("--accent", accent);
+  root.style.setProperty("--cream", text);
+  root.style.setProperty("--panel-solid", panel);
 }
 
 export function getAntdTheme(id: ThemeId): ThemeConfig {
-  const preset = PRESETS[id] ?? PRESETS[DEFAULT_THEME];
+  const { dark, accent, text, panel } = getPalette(id);
   return {
-    algorithm: antdTheme.darkAlgorithm,
+    algorithm: dark ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
     token: {
       borderRadius: 12,
-      fontFamily: FONT_FAMILY,
-      ...preset.token,
+      fontFamily: "var(--font-ui)",
+      colorPrimary: accent,
+      colorText: text,
+      colorBgElevated: panel,
+      colorBgContainer: panel,
+      colorTextSecondary: text + "bb",
+      colorBorder: text + "30",
     },
-    components: preset.components,
+    components: {
+      Switch: { colorPrimary: accent, handleBg: dark ? panel : "#ffffff" },
+      Message: { contentBg: panel, colorText: text },
+    },
   };
 }

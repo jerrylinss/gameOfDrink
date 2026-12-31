@@ -15,12 +15,12 @@ export default function DealIcon({ size = 28 }: DealIconProps) {
       <path
         d="M24 20v-4.5a8 8 0 0 1 16 0V20"
         fill="none"
-        stroke="var(--bg-1)"
+        stroke="var(--cream)"
         strokeWidth="3.2"
         strokeLinecap="round"
       />
       <rect x="28" y="32" width="8" height="10" rx="2" fill="var(--bg-1)" />
-      <path d="M8 34h48" stroke="var(--accent)" strokeWidth="2.4" opacity="0.85" />
+      <path d="M8 34h48" stroke="var(--bg-1)" strokeWidth="2.4" opacity="0.85" />
     </svg>
   );
 }

@@ -1,35 +1,13 @@
-:root,
-html[data-theme="amber"] {
-  color-scheme: dark;
-  --bg-0: #120a06;
-  --accent: #ffb347;
-  --accent-hot: #ff8a1f;
-  --accent-hover: #ffc266;
-  --accent-hot-hover: #ff9a3a;
-  --on-accent: #1a0d07;
-  --cream: #ffe8c8;
-  --muted: rgba(255, 232, 200, 0.55);
-  --danger: #ff5c5c;
-  --panel: rgba(18, 10, 6, 0.88);
-  --panel-solid: #160c08;
-  --line: rgba(255, 179, 71, 0.28);
-  --ok: #7dffb3;
-  --glow-1: rgba(255, 138, 31, 0.28);
-  --glow-2: rgba(180, 40, 20, 0.22);
-  --glow-3: rgba(255, 179, 71, 0.12);
-  --bg-1: #1a0d07;
-  --bg-2: #0d0704;
-  --brand-glow: rgba(255, 138, 31, 0.35);
-  --icon-glow: rgba(255, 138, 31, 0.45);
-  --accent-soft: rgba(255, 179, 71, 0.12);
-  --timer-glow: rgba(255, 179, 71, 0.35);
-  --input-bg: rgba(0, 0, 0, 0.35);
-  --focus-ring: rgba(255, 179, 71, 0.15);
-  --start-shadow: rgba(255, 138, 31, 0.32);
-  --reset-bg: rgba(255, 255, 255, 0.06);
-  --reset-hover-bg: rgba(255, 255, 255, 0.1);
-  --footer: rgba(255, 232, 200, 0.28);
-  --wine-deep: #c62828;
+:root {
+  color-scheme: light;
+  --bg-0: #edf5f2;
+  --bg-1: #f7fbf9;
+  --bg-2: #e5f0ed;
+  --ceramic: #247b70;
+  --ok: #147052;
+  --danger: #b03948;
+  --on-accent: #fff;
+  --shadow: #183f3610;
   --font-display: "DIN Alternate", "Helvetica Neue", "Arial Narrow", Arial, sans-serif;
   --font-ui: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --safe-top: env(safe-area-inset-top, 0px);
@@ -38,37 +16,47 @@ html[data-theme="amber"] {
   --safe-left: env(safe-area-inset-left, 0px);
 }
 
-html[data-theme="night"] {
+html[data-theme="amber"] {
+  --bg-0: #faf3ec;
+  --bg-1: #fffaf4;
+  --bg-2: #f5e9de;
+  --ceramic: #ae5739;
+  --shadow: #6d3c2212;
+}
+
+html[data-theme="night"],
+html[data-theme="iris"] {
   color-scheme: dark;
-  --bg-0: #07080c;
-  --accent: #9ecbff;
-  --accent-hot: #8ab4ff;
-  --accent-hover: #c3dcff;
-  --accent-hot-hover: #a8c6ff;
-  --on-accent: #0a1018;
-  --cream: #e8edf5;
-  --muted: rgba(232, 237, 245, 0.55);
-  --danger: #ff6b7a;
-  --panel: rgba(12, 14, 20, 0.92);
-  --panel-solid: #10131a;
-  --line: rgba(158, 203, 255, 0.22);
-  --ok: #5dffc1;
-  --glow-1: rgba(120, 150, 200, 0.16);
-  --glow-2: rgba(40, 50, 80, 0.35);
-  --glow-3: rgba(80, 100, 140, 0.12);
-  --bg-1: #0b0d12;
-  --bg-2: #05060a;
-  --brand-glow: rgba(138, 180, 255, 0.28);
-  --icon-glow: rgba(138, 180, 255, 0.4);
-  --accent-soft: rgba(138, 180, 255, 0.12);
-  --timer-glow: rgba(158, 203, 255, 0.28);
-  --input-bg: rgba(0, 0, 0, 0.4);
-  --focus-ring: rgba(138, 180, 255, 0.16);
-  --start-shadow: rgba(138, 180, 255, 0.22);
-  --reset-bg: rgba(255, 255, 255, 0.05);
-  --reset-hover-bg: rgba(255, 255, 255, 0.1);
-  --footer: rgba(232, 237, 245, 0.28);
-  --wine-deep: #3d5a80;
+  --bg-0: #111c2a;
+  --bg-1: #172435;
+  --bg-2: #0d1622;
+  --ceramic: #4978a9;
+  --on-accent: #101b2c;
+  --ok: #80dfb6;
+  --danger: #ff99a2;
+  --shadow: #0002;
+}
+
+html[data-theme="iris"] {
+  --bg-0: #211d30;
+  --bg-1: #292339;
+  --bg-2: #191622;
+  --ceramic: #8065b7;
+  --on-accent: #231933;
+}
+
+:root {
+  --panel: color-mix(in srgb, var(--panel-solid) 90%, transparent);
+  --muted: color-mix(in srgb, var(--cream) 69%, var(--bg-0));
+  --line: color-mix(in srgb, var(--cream) 14%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  --accent-hover: color-mix(in srgb, var(--accent) 92%, var(--cream));
+  --input-bg: var(--panel);
+  --reset-bg: var(--panel);
+  --reset-hover-bg: var(--accent-soft);
+  --focus-ring: var(--accent-soft);
+  --footer: var(--muted);
+  --wine-deep: var(--ceramic);
 }
 
 * {
@@ -97,11 +85,7 @@ body {
   -webkit-user-select: none;
   touch-action: manipulation;
   overscroll-behavior: none;
-  background:
-    radial-gradient(ellipse 90% 60% at 50% -10%, var(--glow-1), transparent 55%),
-    radial-gradient(ellipse 70% 50% at 80% 100%, var(--glow-2), transparent 50%),
-    radial-gradient(ellipse 50% 40% at 10% 80%, var(--glow-3), transparent 45%),
-    linear-gradient(165deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  background: linear-gradient(160deg, var(--bg-1), var(--bg-2));
 }
 
 .ant-message {
