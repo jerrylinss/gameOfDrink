@@ -111,6 +111,32 @@ export default function DiceGame({ theme, setTheme, onBack }: GameScreenProps) {
         onOpenChange={setSettingsOpen}
         extraSettings={
           <>
+            <label className="row">
+              <span>骰子数量（1～8 颗）</span>
+              <input
+                className="dice-count-input"
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={8}
+                step={1}
+                defaultValue={count}
+                disabled={busy || locked}
+                onFocus={(e) => e.currentTarget.select()}
+                onBlur={({ currentTarget: input }) => {
+                  const next = input.valueAsNumber;
+                  if (input.validity.valid && Number.isInteger(next)) {
+                    changeCount(next);
+                  } else {
+                    input.value = String(count);
+                  }
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") e.currentTarget.value = String(count);
+                  if (e.key === "Enter" || e.key === "Escape") e.currentTarget.blur();
+                }}
+              />
+            </label>
             <div className="row">
               <span>摇手机掷骰</span>
               <Switch aria-label="摇手机掷骰" checked={motion.listening}
@@ -126,13 +152,6 @@ export default function DiceGame({ theme, setTheme, onBack }: GameScreenProps) {
         }
       />
       <main className="stage dice-stage">
-        <div className="dice-count" role="group" aria-label="色子个数">
-          {Array.from({ length: 8 }, (_, i) => i + 1).map((n) => (
-            <button key={n} type="button" disabled={busy || locked} aria-pressed={count === n}
-              onClick={() => changeCount(n)}>{n}</button>
-          ))}
-        </div>
-
         <div className="dice-space">
           <div className={`dice-board ${phase}${dragging ? " dragging" : ""}`}>
             <Tray />

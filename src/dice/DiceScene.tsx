@@ -1,8 +1,9 @@
 import { memo } from "react";
 
-// All horizontal circles project to ellipses at the same camera elevation.
+// Tilt only the dice about six degrees toward the viewer for clearer pips.
 const SIN = 0.48;
-const COS = Math.sqrt(1 - SIN * SIN);
+const DIE_SIN = 0.57;
+const DIE_COS = Math.sqrt(1 - DIE_SIN * DIE_SIN);
 
 export const Tray = memo(function Tray() {
   return (
@@ -117,11 +118,11 @@ function Cube({ die }: { die: Die }) {
   const sides = SIDES[die.value - 1];
   const front = sides[die.turn];
   const side = sides[(die.turn + sign + 4) % 4];
-  const x = a * 50, y = b * 50, h = COS * 100;
+  const x = a * 50, y = b * 50, h = DIE_COS * 100;
   const outer = x + y, inner = x - y;
   const outline = [
-    [-inner, -outer * SIN], [outer, -inner * SIN], [outer, h - inner * SIN],
-    [inner, h + outer * SIN], [-outer, h + inner * SIN], [-outer, inner * SIN],
+    [-inner, -outer * DIE_SIN], [outer, -inner * DIE_SIN], [outer, h - inner * DIE_SIN],
+    [inner, h + outer * DIE_SIN], [-outer, h + inner * DIE_SIN], [-outer, inner * DIE_SIN],
   ];
   return (
     <g transform={`scale(${sign} 1)`}>
@@ -129,12 +130,12 @@ function Cube({ die }: { die: Die }) {
       <polygon points={outline.map(([u, v]) => `${u * .87},${(v - h / 2) * .87 + h / 2}`).join(" ")}
         fill="#c6cecb" stroke="#c6cecb" strokeWidth="14" strokeLinejoin="round" />
       <g color={sign > 0 ? "#dce2df" : "#c4cdcb"}>
-        <Face value={front} transform={`matrix(${a} ${b * SIN} 0 ${COS} ${-y} ${x * SIN + h / 2})`} />
+        <Face value={front} transform={`matrix(${a} ${b * DIE_SIN} 0 ${DIE_COS} ${-y} ${x * DIE_SIN + h / 2})`} />
       </g>
       <g color={sign > 0 ? "#a6b3b4" : "#e4e8e5"}>
-        <Face value={side} transform={`matrix(${b} ${-a * SIN} 0 ${COS} ${x} ${y * SIN + h / 2})`} />
+        <Face value={side} transform={`matrix(${b} ${-a * DIE_SIN} 0 ${DIE_COS} ${x} ${y * DIE_SIN + h / 2})`} />
       </g>
-      <Face top value={die.value} transform={`matrix(${a} ${b * SIN} ${-b} ${a * SIN} 0 0) rotate(${die.turn * 90})`} />
+      <Face top value={die.value} transform={`matrix(${a} ${b * DIE_SIN} ${-b} ${a * DIE_SIN} 0 0) rotate(${die.turn * 90})`} />
     </g>
   );
 }
@@ -168,7 +169,7 @@ export const Dice = memo(function Dice({ dice, open }: { dice: Die[]; open: bool
         const rowCount = i < back ? back : count - back;
         const column = i < back ? i : i - back;
         const x = 220 + (column - (rowCount - 1) / 2) * (size * 1.4) + die.dx;
-        const y = (!back ? 398 - size * COS : i < back ? 325 : 386) + die.dy;
+        const y = (!back ? 398 - size * DIE_COS : i < back ? 325 : 386) + die.dy;
         return (
           <g className="die" key={i} transform={`translate(${x} ${y}) scale(${size / 100})`}>
             <Cube die={die} />

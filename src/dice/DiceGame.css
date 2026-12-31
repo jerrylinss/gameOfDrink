@@ -7,7 +7,7 @@
 
 .stage.dice-stage {
   display: grid;
-  grid-template-rows: auto minmax(290px, 1fr) 32px auto;
+  grid-template-rows: minmax(290px, 1fr) 32px auto;
   justify-items: center;
   justify-content: stretch;
   align-items: center;
@@ -17,46 +17,27 @@
   overscroll-behavior: contain;
 }
 
-.dice-count {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  width: min(100%, 438px);
-  padding: 5px;
-  border-radius: 18px;
+.dice-count-input {
+  width: 76px;
+  height: 40px;
+  padding: 0 8px;
+  border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--input-bg);
-  box-shadow: 0 4px 16px var(--shadow);
-}
-
-.dice-count button {
-  width: 94%;
-  height: clamp(32px, 5.2vh, 44px);
-  margin: auto;
-  appearance: none;
-  border-radius: 13px;
-  border: 0;
-  background: transparent;
   color: var(--cream);
-  font: 600 1.05rem var(--font-display);
-  cursor: pointer;
+  font: 600 1rem var(--font-display);
+  text-align: center;
 }
 
-.dice-count button:enabled[aria-pressed="false"]:hover {
-  background: var(--accent-soft);
+.dice-count-input:focus {
+  outline: 3px solid var(--focus-ring);
+  border-color: var(--accent);
 }
 
-.dice-count button[aria-pressed="true"] {
-  color: var(--on-accent);
-  background: var(--accent);
-}
+.dice-count-input:invalid { border-color: var(--danger); }
 
-.dice-count button:disabled {
-  cursor: default;
+.dice-count-input:disabled {
   opacity: .58;
-}
-
-.dice-count button:disabled[aria-pressed="true"] {
-  opacity: 1;
 }
 
 .dice-space {
