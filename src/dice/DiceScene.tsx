@@ -1,8 +1,8 @@
 import { memo } from "react";
 
-// Tilt only the dice about six degrees toward the viewer for clearer pips.
+// Tilt only the dice toward the viewer for clearer pips.
 const SIN = 0.48;
-const DIE_SIN = 0.57;
+const DIE_SIN = Math.sin(Math.asin(SIN) + 9 * Math.PI / 180);
 const DIE_COS = Math.sqrt(1 - DIE_SIN * DIE_SIN);
 
 export const Tray = memo(function Tray() {
